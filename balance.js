@@ -17,12 +17,12 @@ function updateBalance() {
     let gyro = orientationSensor.get();
     let gamma = gyro.gamma;
 
-    targetX = map(gamma, -15, 15, 40, width - 40); // -30 to 30 to make the ball more
+    targetX = map(gamma, -90, 90, 180, width - 180); // -30 to 30 to make the ball more
                                                    // sensitive to smaller phone movements.
-    targetX = constrain(targetX, 40, width - 40);
+    targetX = constrain(targetX, 180, width - 180);
   }
 
-  ballX = lerp(ballX, targetX, 0.2); // smooth movement 
+  ballX = lerp(ballX, targetX, 0.08); // smooth movement 
 }
 
 // Calculate the balance line and ball position
@@ -60,11 +60,11 @@ function calculateShake() {
   let distanceFromCenter = abs(ballX - width / 2);
 
   // Convert the distance into a value between 0 and 1
-  let imbalance = distanceFromCenter / (width / 2 - 40);
-  imbalance = constrain(imbalance, 0, 1);
+  let imbalance = distanceFromCenter / (width / 2 - 180);
+  imbalance = constrain(imbalance, 0, 100);
 
   // Convert imbalance into a shake value between 0 and 10
-  let shakeValue = imbalance * 10;
+  let shakeValue = imbalance / 10;
 
   return shakeValue;
 }
