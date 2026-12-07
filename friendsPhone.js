@@ -12,7 +12,7 @@ function setup() {
   setupVoice();
 
   // Create the phone tilt activation button
-  startButton = createButton("ENABLE PHONE TILT");
+  startButton = createButton("ENABLE PHONE TILT1");
   startButton.position(width / 2 - 85, height - 130);
 
   startButton.mousePressed(function() {
