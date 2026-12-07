@@ -17,7 +17,7 @@ function updateBalance() {
     let gyro = orientationSensor.get();
     let gamma = gyro.gamma;
 
-    targetX = map(gamma, -30, 30, 40, width - 40); // -30 to 30 to make the ball more
+    targetX = map(gamma, -90, 90, 40, width - 40); // -30 to 30 to make the ball more
                                                    // sensitive to smaller phone movements.
     targetX = constrain(targetX, 40, width - 40);
   }
