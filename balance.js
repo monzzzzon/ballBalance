@@ -60,7 +60,7 @@ function calculateShake() {
   let distanceFromCenter = abs(ballX - width / 2);
 
   // Convert the distance into a value between 0 and 1
-  let imbalance = distanceFromCenter / (width / 2 - 180);
+  let imbalance = distanceFromCenter / (width / 2 - 40);
   imbalance = constrain(imbalance, 0, 1);
 
   // Convert imbalance into a shake value between 0 and 10
